@@ -1,114 +1,140 @@
 \documentclass[a4paper,12pt]{article}
 \usepackage{geometry}
-\usepackage{amsmath}
 \usepackage{enumitem}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage{fontspec}
-\usepackage{natbib,bibentry}
+\usepackage{needspace}
 
-% Font settings
+\hypersetup{pdftitle={Aoxuan (Douglas) Li - Research Resume},
+    pdfauthor={Aoxuan (Douglas) Li}}
+
 \setmainfont{Times New Roman}
-
-% Page layout settings
-\geometry{top=0.75in, bottom=0.75in, left=0.75in, right=0.75in}
-
-% Header and footer settings
+\geometry{top=0.65in, bottom=0.65in, left=0.75in, right=0.75in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\textbf{Curriculum Vitae}}
-\fancyhead[R]{Aoxuan (Douglas) Li}
-\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small Aoxuan (Douglas) Li}
+\fancyfoot[R]{\small\thepage}
 
-% Title format
-\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{12pt}{8pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{12pt}{7pt}
+\setlist[itemize]{leftmargin=1.2em, label=\textbullet, topsep=3pt,
+    itemsep=2pt, parsep=0pt, partopsep=0pt}
+
+\newcommand{\entry}[3]{%
+    \Needspace{5\baselineskip}%
+    \textbf{#1}\hfill #2\\
+    \textit{#3}\par
+}
+\newcommand{\entrygap}{\vspace{8pt}}
 
 \begin{document}
 
-% Initialize bibliography linking to cv_bib.bib
-\nobibliography{cv_bib.bib}
-\bibliographystyle{alpha}
-
 \begin{center}
-    \textbf{\huge Aoxuan (Douglas) Li} \\
-    \vspace{0.5em}
-    \small \href{mailto:douglas.aox.li@gmail.com}{douglas.aox.li@gmail.com} | \textbf{Mobile:} (1) 747-228-2745 \\
+    {\LARGE\bfseries Aoxuan (Douglas) Li}\\[4pt]
+    \href{mailto:douglas.aox.li@gmail.com}{douglas.aox.li@gmail.com}
+    \enspace|\enspace +1 747-228-2745\\[4pt]
+    \href{https://douglasli.github.io/}{douglasli.github.io}
+    \enspace|\enspace \href{https://scholar.google.com/citations?user=b9YANcEAAAAJ&hl=en}{Google Scholar}
 \end{center}
 
 \section*{Education}
-\begin{itemize}[left=0pt, label={}]
-    \item \textbf{PhD in Computer Science} \\
-    IMDEA Software Institute, Dec 2024 -- Present
-    \item \textbf{Master of Science in Computer Science} \\
-    University of California, Los Angeles (UCLA), Sep 2017 -- Jun 2019 \\
-    \emph{GPA: 3.81/4.0} | \textit{Master Thesis: On Explicit Depth Robust Graphs}
-    \item \textbf{Bachelor of Science in Computing} \\
-    Macao Polytechnic Institute, 2013 -- 2017 \\
-    \emph{Overall GPA: 3.56/4.0}
+\textbf{PhD in Computer Science}\hfill Dec 2024 -- present (expected Dec 2028)\\
+IMDEA Software Institute \enspace|\enspace Advisor: Dario Fiore\\
+My research spans succinct proof systems, polynomial commitments, and verifiable computation, with a focus on privacy-preserving and trustworthy AI.
+
+\entrygap
+\textbf{MS in Computer Science}\hfill Sep 2017 -- Jun 2019\\
+University of California, Los Angeles (UCLA) \enspace|\enspace GPA: 3.81/4.0\\
+Thesis: \textit{On Explicit Depth Robust Graphs}
+
+\entrygap
+\textbf{BS in Computing}\hfill 2013 -- 2017\\
+Macao Polytechnic Institute
+
+\section*{Research Experience}
+\textbf{MASR (upcoming)}\hfill Jan -- Apr 2027\par
+
+\entrygap
+\entry{Frontier AI Security Residency (FASR)}{Oct -- Dec 2026}{ERA, Cambridge, UK}
+\begin{itemize}
+    \item Wrote machine-checked proofs in Lean for Verity, a system for auditing AI workloads.
 \end{itemize}
 
-\section*{Experience}
-\begin{itemize}[left=0pt, label={}, itemsep=8pt]
-    \item \textbf{Cryptographer | ExpandZK (Mystiko.Network)} \\
-    Aug 2021 -- Dec 2024 (Freelance) | Nov 2020 -- Aug 2021
-    \begin{itemize}[left=0pt,label=\textbullet,topsep=2pt]
-        \item Designed the core protocol for \textbf{Mystiko.Network}, which achieved over \textbf{\$280M in total trading volume} and \$1M transactions within its first year.
-        \item Architected the decentralized auditing committee mechanism and optimized ZK-Rollup batching to reduce on-chain data costs by up to \textbf{90\%}.
-    \end{itemize}
-
-    \item \textbf{Researcher | Macao Polytechnic University, Macao \& University of Bologna, Italy} \\
-    Aug 2021 -- Aug 2024
-    \begin{itemize}[left=0pt,label=\textbullet,topsep=2pt]
-        \item Conducted blockchain simulation research on ICP architecture advised by Prof. Gabriele D'Angelo.
-        \item Researched distributed ledger technologies, DeFi confidentiality, and smart contract security.
-    \end{itemize}
-
-    \item \textbf{Cryptography Researcher (Intern) | Nethermind} \\
-    Aug 2023 -- Nov 2023
-    \begin{itemize}[left=0pt,label=\textbullet,topsep=2pt]
-        \item Optimized STARK-based proof systems, reducing final argument proof size and verification complexity.
-    \end{itemize}
-
-    \item \textbf{Software Engineer | Stealth Software Technologies, Los Angeles} \\
-    July 2019 -- July 2020
-    \begin{itemize}[left=0pt,label=\textbullet,topsep=2pt]
-        \item Contributed to \textbf{PULSAR/VLDS} (Verifiable Lean Database Systems) and \textbf{SAFRN} (Secure Architecture for Resilient Networks).
-        \item Designed a novel Private Set Intersection (PSI) algorithm and implemented cryptographic primitives in Java.
-    \end{itemize}
-
-    \item \textbf{Graduate Research Assistant | UCLA (Cryptography Group)} \\
-    Jan 2018 -- June 2019
-    \begin{itemize}[left=0pt,label=\textbullet,topsep=2pt]
-        \item Conducted theoretical cryptography research advised by \textbf{Prof. Rafail Ostrovsky}.
-        \item Focused on the design of explicit depth-robust graphs and cryptographic protocol analysis.
-    \end{itemize}
-
-    \item \textbf{Graduate Research Assistant| UCLA (Cuneiform Digital Library Initiative)} \\
-    Jan 2018 -- June 2019
-    \begin{itemize}[left=0pt,label=\textbullet,topsep=2pt]
-        \item Managed large-scale CentOS and MySQL server infrastructure for global digital heritage data.
-        \item Optimized backup strategies for Docker-based virtualization and developed a CakePHP-based framework for data storage and display.
-    \end{itemize}
+\entrygap
+\entry{Researcher}{Aug 2021 -- Aug 2024}{Macao Polytechnic University, Macao; University of Bologna, Italy}
+\begin{itemize}
+    \item Studied Internet Computer Protocol architectures through blockchain simulation, advised by Prof. Gabriele D'Angelo.
+    \item Researched auditable confidentiality for decentralized finance, distributed ledger technologies, and smart contract security.
 \end{itemize}
 
+\entrygap
+\entry{Cryptography Researcher (Intern)}{Aug 2023 -- Nov 2023}{Nethermind}
+\begin{itemize}
+    \item Optimized STARK-based proof systems, reducing argument proof size and verification complexity.
+\end{itemize}
+
+\entrygap
+\entry{Graduate Research Assistant}{Jan 2018 -- Jun 2019}{UCLA, Cryptography Group}
+\begin{itemize}
+    \item Investigated explicit depth-robust graph constructions and cryptographic protocols under Prof. Rafail Ostrovsky.
+\end{itemize}
+
+\newpage
 \section*{Selected Publications}
-\begin{itemize}[left=0pt, label={}, itemsep=2pt]
-    \item \bibentry{li2025auditable}
-    \item \bibentry{li2022modelling}
-    \item \bibentry{li2023implementation}
-    \item \bibentry{serena2022simulation}
-    \item \bibentry{tang2023fully}
-    \item \bibentry{li2019explicit}
+% Selected citations are formatted compactly for the research resume.
+% Full bibliographic records are retained in cv_bib.bib.
+\textbf{\href{https://doi.org/10.1145/3830454.3846732}{Refinement-based Verification of Cryptographic Protocols with Quantitative Values}}\\
+I. Rakotonirina, J. Gomez-Martinez, \textbf{A. Li}, P. Moreno-Sanchez, and C. Schneidewind.\\
+\textit{ACM Conference on Computer and Communications Security (CCS)}, 2026. I contributed to the case study.
+
+\entrygap
+\textbf{\href{https://doi.org/10.1016/j.bcra.2025.100380}{An Auditable Confidentiality Protocol for Blockchain Transactions}}\\
+\textbf{A. Li}, G. D'Angelo, S.-K. Tang, F. Fang, and B. Gong.\\
+\textit{Blockchain: Research and Applications}, 2025.
+
+\entrygap
+\textbf{\href{https://doi.org/10.1109/ICDCSW60045.2023.00015}{Implementation and Preliminary Evaluation of an Auditable Confidentiality Mechanism for DeFi}}\\
+\textbf{A. Li}, S.-K. Tang, and G. D'Angelo.\\
+\textit{IEEE International Conference on Distributed Computing Systems Workshops (ICDCSW)}, 2023.
+
+\entrygap
+\textbf{\href{https://doi.org/10.1109/DS-RT55542.2022.9932122}{Simulation of the Internet Computer Protocol: The Next Generation Multi-Blockchain Architecture}}\\
+L. Serena, \textbf{A. Li}, M. Zichichi, G. D'Angelo, S. Ferretti, and S.-K. Tang.\\
+\textit{IEEE/ACM Symposium on Distributed Simulation and Real Time Applications (DS-RT)}, 2022.
+
+\section*{Industry \& Engineering Experience}
+\entry{Cryptographer}{Nov 2020 -- Dec 2024}{ExpandZK (Mystiko.Network); freelance from Aug 2021}
+\begin{itemize}
+    \item Designed the core protocol for Mystiko.Network; the platform recorded over \$280M in trading volume and 1M transactions during its first year.
+    \item Designed a decentralized auditing committee mechanism and optimized ZK-rollup batching, reducing transaction fees by up to 90\% compared with transactions without the protocol.
 \end{itemize}
 
-\section*{Technical Skills \& Service}
-\begin{itemize}[left=0pt, label={}]
-    \item \textbf{Skills:} Python, Java, \LaTeX, SQL, Docker.
-    \item \textbf{Academic Service:} Subreviewer for \textbf{Eurocrypt 2026/2019}, \textbf{CHES 2026}, and \textbf{INFOCOM 2023}.
-    \item \textbf{Teaching:} TA for Security and Cryptography and Optimization Methods at MPU.
-    \item \textbf{Languages:} Mandarin (Native), English (Fluent), Cantonese (Basic).
+\entrygap
+\entry{Software Engineer}{Jul 2019 -- Jul 2020}{Stealth Software Technologies, Los Angeles}
+\begin{itemize}
+    \item Designed a private set intersection (PSI) algorithm and implemented cryptographic primitives in Java.
+    \item Contributed to PULSAR/VLDS (Verifiable Lean Database Systems) and SAFRN (Secure Architecture for Resilient Networks).
 \end{itemize}
+
+\entrygap
+\entry{Graduate Research Assistant}{Jan 2018 -- Jun 2019}{UCLA, Cuneiform Digital Library Initiative}
+\begin{itemize}
+    \item Managed CentOS/MySQL infrastructure, optimized Docker backup workflows, and developed a CakePHP framework for digital heritage data.
+\end{itemize}
+
+\section*{Technical Skills}
+\textbf{Programming:} Python, Java, SQL.\\
+\textbf{Tools \& Systems:} Docker, Linux/CentOS, MySQL, \LaTeX.\\
+\textbf{Research Areas:} Succinct proofs, polynomial commitments, verifiable computation, private set intersection, and distributed systems.
+
+\section*{Academic Service}
+\textbf{Subreviewer:} Eurocrypt (2027, 2026, 2019), Asiacrypt (2026), CHES (2026), INFOCOM (2023).\\
+\textbf{Teaching Assistant:} Security and Cryptography; Optimization Methods, MPU.
 
 \end{document}
